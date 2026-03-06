@@ -1,0 +1,11 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: dummy
+spec:
+  routes:
+    - match: Host(`example.com`)
+      kind: Rule
+      services:
+        - name: dummy
+          port: 80

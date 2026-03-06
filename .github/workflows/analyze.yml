@@ -1,0 +1,23 @@
+name: Analyze CRDs
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Diff Traefik Hub CRDs
+        uses: traefik/hub-static-analyzer-action@main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          diff: true
+          diff-range: "origin/${{ github.base_ref }}...origin/${{ github.head_ref }}"
+          diff-output-file: ./output.md
